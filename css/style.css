@@ -467,6 +467,29 @@ body {
   background: rgba(30, 215, 96, 0.12);
 }
 
+.btn-install {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(30, 215, 96, 0.45);
+  border-radius: 999px;
+  background: rgba(30, 215, 96, 0.12);
+  color: var(--spotify-green);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-install:hover {
+  background: rgba(30, 215, 96, 0.2);
+  transform: translateY(-1px);
+}
+
 .search-wrap {
   position: relative;
   width: 260px;

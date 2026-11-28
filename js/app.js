@@ -9,6 +9,7 @@ const audioPlayer = document.getElementById('audio-player');
 const playlistBody = document.getElementById('playlist-body');
 const searchInput = document.getElementById('search-input');
 const toastEl = document.getElementById('toast');
+const installAppButton = document.getElementById('btn-install-app');
 
 const inputFolder = document.getElementById('input-folder');
 const inputUpload = document.getElementById('input-upload');
@@ -1231,3 +1232,32 @@ document.addEventListener('keydown', (e) => {
   await loadCustomBranding();
   await loadSongs();
 })();
+
+let deferredInstallPrompt = null;
+
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installAppButton.classList.remove('hidden');
+});
+
+installAppButton.addEventListener('click', async () => {
+  if (!deferredInstallPrompt) return;
+
+  await deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installAppButton.classList.add('hidden');
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  installAppButton.classList.add('hidden');
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .catch((error) => console.error('Gagal mendaftarkan service worker:', error));
+  });
+}
